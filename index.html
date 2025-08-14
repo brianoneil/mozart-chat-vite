@@ -1,13 +1,364 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <title>Hello World!</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mozart Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body>
-    <h1>💖 Hello World!</h1>
-    <p>Welcome to your Electron application.</p>
+    <div id="app">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <img src="/soundcloud-logo-white-1x1.png" alt="Mozart Chat" class="logo-icon">
+            <span class="logo-text">Mozart</span>
+          </div>
+          <button id="sidebar-toggle" class="sidebar-toggle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12h18M3 6h18M3 18h18"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <!-- Previous Chats Section -->
+          <div class="nav-section">
+            <h3 class="nav-section-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>Previous Chats</span>
+            </h3>
+            <ul class="nav-list">
+              <li class="nav-item active">
+                <a href="#" class="nav-link" data-view="chat" data-chat-id="1">
+                  <span class="nav-link-text">Creative Writing Tips</span>
+                  <span class="nav-link-time">2m ago</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link" data-view="chat" data-chat-id="2">
+                  <span class="nav-link-text">Code Review Discussion</span>
+                  <span class="nav-link-time">1h ago</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link" data-view="chat" data-chat-id="3">
+                  <span class="nav-link-text">Project Planning</span>
+                  <span class="nav-link-time">Yesterday</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Tools Configuration Section -->
+          <div class="nav-section">
+            <h3 class="nav-section-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+              <span>Tools</span>
+            </h3>
+            <ul class="nav-list">
+              <li class="nav-item">
+                <a href="#" class="nav-link" data-view="mcps">
+                  <span class="nav-link-text">MCPs</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link" data-view="prompts">
+                  <span class="nav-link-text">Custom Prompts</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link" data-view="settings">
+                  <span class="nav-link-text">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- User Section -->
+        <div class="sidebar-footer">
+          <button id="user-menu" class="user-menu">
+            <div class="user-avatar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="user-info">
+              <span class="user-name">John Doe</span>
+              <span class="user-status">Online</span>
+            </div>
+            <svg class="user-menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Chat View -->
+        <div id="chat-view" class="view active">
+          <!-- Chat Header -->
+          <header class="chat-header">
+            <div class="chat-title">
+              <h1 id="chat-title">Creative Writing Tips</h1>
+              <span class="chat-model">GPT-4</span>
+            </div>
+            <div class="chat-actions">
+              <button class="action-btn" title="New Chat">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- Chat Messages -->
+          <div class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+              <!-- Welcome Message -->
+              <div class="message-group">
+                <div class="message assistant">
+                  <div class="message-avatar">
+                    <img src="/soundcloud-logo-white-1x1.png" alt="AI" class="avatar-img">
+                  </div>
+                  <div class="message-content">
+                    <div class="message-header">
+                      <span class="message-author">Mozart</span>
+                      <span class="message-time">Just now</span>
+                    </div>
+                    <div class="message-text">
+                      Welcome to Mozart Chat! I'm here to help you with any questions or tasks you have. Whether you need creative writing assistance, coding help, or just want to have a conversation, I'm ready to assist you.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sample User Message -->
+              <div class="message-group">
+                <div class="message user">
+                  <div class="message-content">
+                    <div class="message-header">
+                      <span class="message-author">You</span>
+                      <span class="message-time">2 minutes ago</span>
+                    </div>
+                    <div class="message-text">
+                      Can you help me write a compelling opening paragraph for a short story about a mysterious lighthouse keeper?
+                    </div>
+                  </div>
+                  <div class="message-avatar">
+                    <div class="avatar-placeholder">JD</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sample AI Response -->
+              <div class="message-group">
+                <div class="message assistant">
+                  <div class="message-avatar">
+                    <img src="/soundcloud-logo-white-1x1.png" alt="AI" class="avatar-img">
+                  </div>
+                  <div class="message-content">
+                    <div class="message-header">
+                      <span class="message-author">Mozart</span>
+                      <span class="message-time">1 minute ago</span>
+                    </div>
+                    <div class="message-text">
+                      Here's a compelling opening paragraph for your lighthouse story:
+                      
+                      <br><br>
+                      
+                      <em>The lighthouse had been dark for three nights running, yet Ezra Blackwood continued his nightly ritual of climbing the spiral stairs to the lamp room, polishing the great lens that no longer cast its beam across the churning waters. The townspeople whispered that old Blackwood had finally lost his mind, but they didn't know about the visitors who came when the light was dark—visitors who needed no beacon to find their way to shore.</em>
+                      
+                      <br><br>
+                      
+                      This opening immediately establishes mystery around both the lighthouse keeper and the lighthouse itself, while hinting at supernatural elements that will draw readers in.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat Input -->
+          <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+              <button class="attachment-btn" title="Attach File">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66L9.64 16.2a2 2 0 0 1-2.83-2.83l8.49-8.49"/>
+                </svg>
+              </button>
+              <div class="chat-input" contenteditable="true" data-placeholder="Type your message..."></div>
+              <button class="send-btn" title="Send Message">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MCPs View -->
+        <div id="mcps-view" class="view">
+          <header class="view-header">
+            <h1>Model Context Protocols (MCPs)</h1>
+            <p class="view-subtitle">Connect and manage external tools and data sources</p>
+          </header>
+          <div class="view-content">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M8 9h8"/>
+                  <path d="M8 13h6"/>
+                  <path d="M18 4a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12z"/>
+                </svg>
+              </div>
+              <h3>No MCPs configured</h3>
+              <p>Add Model Context Protocols to extend Mozart's capabilities with external tools and data sources.</p>
+              <button class="btn btn-primary">Add MCP</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Prompts View -->
+        <div id="prompts-view" class="view">
+          <header class="view-header">
+            <h1>Custom Prompts</h1>
+            <p class="view-subtitle">Create and manage reusable prompt templates</p>
+          </header>
+          <div class="view-content">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <path d="M14 2v6h6"/>
+                  <path d="M16 13H8"/>
+                  <path d="M16 17H8"/>
+                  <path d="M10 9H8"/>
+                </svg>
+              </div>
+              <h3>No custom prompts</h3>
+              <p>Create reusable prompt templates to streamline your workflow and maintain consistency.</p>
+              <button class="btn btn-primary">Create Prompt</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings View -->
+        <div id="settings-view" class="view">
+          <header class="view-header">
+            <h1>Settings</h1>
+            <p class="view-subtitle">Configure Mozart's behavior and preferences</p>
+          </header>
+          <div class="view-content">
+            <div class="settings-grid">
+              <div class="setting-card">
+                <div class="setting-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12c.552 0 1-.448 1-1V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v6c0 .552.448 1 1 1"/>
+                  </svg>
+                </div>
+                <h3>Preferences</h3>
+                <p>General application settings and behavior</p>
+              </div>
+              <div class="setting-card">
+                <div class="setting-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                  </svg>
+                </div>
+                <h3>Shortcuts</h3>
+                <p>Customize keyboard shortcuts and quick actions</p>
+              </div>
+              <div class="setting-card">
+                <div class="setting-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <path d="M14 2v6h6"/>
+                    <path d="M16 13H8"/>
+                    <path d="M16 17H8"/>
+                  </svg>
+                </div>
+                <h3>Export Data</h3>
+                <p>Export your conversations and settings</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- User Settings Modal -->
+      <div id="user-settings-modal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>User Settings</h2>
+            <button class="modal-close" id="close-user-settings">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="settings-section">
+              <h3>Profile</h3>
+              <div class="setting-item">
+                <label for="user-name-input">Name</label>
+                <input type="text" id="user-name-input" value="John Doe">
+              </div>
+              <div class="setting-item">
+                <label for="user-email-input">Email</label>
+                <input type="email" id="user-email-input" value="john.doe@example.com">
+              </div>
+            </div>
+            
+            <div class="settings-section">
+              <h3>Appearance</h3>
+              <div class="setting-item">
+                <label for="theme-select">Theme</label>
+                <select id="theme-select">
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                  <option value="auto">Auto</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="settings-section">
+              <h3>Privacy</h3>
+              <div class="setting-item">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="save-conversations" checked>
+                  <span class="checkmark"></span>
+                  Save conversation history
+                </label>
+              </div>
+              <div class="setting-item">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="analytics" checked>
+                  <span class="checkmark"></span>
+                  Help improve Mozart with usage analytics
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancel-settings">Cancel</button>
+            <button class="btn btn-primary" id="save-settings">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="/src/renderer.js"></script>
   </body>
 </html>
